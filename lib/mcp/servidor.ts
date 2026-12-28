@@ -139,13 +139,15 @@ export function criarServidor(usuario: { id: string; name: string }) {
 
   servidor.registerTool("editar_lead", {
     title: "Editar lead", annotations: { destructiveHint: true },
-    description: "Muda só os campos enviados. Etapa se muda em mover_lead.",
-    inputSchema: { lead: quem, nome: z.string().min(1).max(120).optional(), ...opcionais, cobrado: valor.optional().describe("Valor cobrado de verdade, só para fechado ou entregue") },
-  }, ({ lead, cobrado, ...campos }) => responder(async () => {
+    description: "Muda só os campos enviados, inclusive o board. Etapa se muda em mover_lead.",
+    inputSchema: { lead: quem, nome: z.string().min(1).max(120).optional(), board: z.string().max(80).optional().describe("Leva o lead para este board"), ...opcionais, cobrado: valor.optional().describe("Valor cobrado de verdade, só para fechado ou entregue") },
+  }, ({ lead, cobrado, board, ...campos }) => responder(async () => {
     const l = await achar(lead);
+    const destino = board ? await acharBoard(board) : null;
+    if (destino) await mudancas.trocarDeQuadro(usuario.id, l.id, destino.id);
     if (Object.keys(campos).length) await mudancas.editar(usuario.id, l.id, arrumar(campos));
     if (cobrado !== undefined) await mudancas.cobrar(usuario.id, l.id, cobrado);
-    return { atualizado: campos.nome ?? l.nome };
+    return { atualizado: campos.nome ?? l.nome, ...(destino && { board: destino.nome }) };
   }));
 
   servidor.registerTool("mover_lead", {
@@ -168,6 +170,29 @@ export function criarServidor(usuario: { id: string; name: string }) {
     const l = await achar(lead);
     await mudancas.conversar(usuario.id, l.id, texto);
     return { registrado: l.nome };
+  }));
+
+  servidor.registerTool("salvar_board", {
+    title: "Criar ou renomear board", annotations: { destructiveHint: false },
+    description: "Cria um board com o nome dado. Para renomear um que existe, envie também o nome atual em renomear.",
+    inputSchema: { nome: z.string().min(1).max(80), renomear: z.string().min(1).max(80).optional().describe("Nome atual do board a renomear") },
+  }, ({ nome, renomear }) => responder(async () => {
+    const atual = renomear ? await acharBoard(renomear) : null;
+    if ((await buscarQuadros(usuario.id)).some((b) => b.id !== atual?.id && semAcento(b.nome) === semAcento(nome))) throw new Recusa(`Já existe um board chamado ${nome}.`);
+    if (atual) await mudancas.renomearQuadro(usuario.id, atual.id, nome);
+    else await mudancas.criarQuadro(usuario.id, nome);
+    return atual ? { de: atual.nome, para: nome } : { criado: nome };
+  }));
+
+  servidor.registerTool("salvar_ajustes", {
+    title: "Mudar ajustes", annotations: { destructiveHint: false, idempotentHint: true },
+    description: "Muda o limite de primeiros contatos por dia ou a manutenção oferecida. Só quando a pessoa pedir.",
+    inputSchema: { limite_por_dia: z.number().int().min(1).max(50).optional(), manutencao: t(300, "Ex.: R$ 120 por mês, opcional").optional() },
+  }, ({ limite_por_dia, manutencao }) => responder(async () => {
+    const atuais = await buscarAjustes(usuario.id);
+    const novos = { limiteDia: limite_por_dia ?? atuais.limiteDia, manutencao: manutencao ?? atuais.manutencao };
+    await mudancas.salvarAjustes(usuario.id, novos);
+    return { limite_por_dia: novos.limiteDia, manutencao: novos.manutencao };
   }));
 
   return servidor;

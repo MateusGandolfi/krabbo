@@ -1,5 +1,6 @@
 "use client";
 
+import { ExternalLink } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -13,6 +14,7 @@ import { plural } from "@/lib/formato";
 import type { Ajustes } from "@/lib/leads";
 import { cn } from "@/lib/utils";
 import { Campo } from "./campo";
+import { ChatGPTIcon, ClaudeIcon } from "./icones-de-marca";
 import { Vidro } from "./vidro";
 
 type Props = { abaInicial: string; claro: boolean; usuario: { nome: string; email: string }; ajustes: Ajustes; quadros: { id: string; nome: string }[]; endereco: string; conexoes: { id: string; nome: string; usadoEm: Date | null }[] };
@@ -21,7 +23,7 @@ export function Configuracoes({ abaInicial, claro, usuario, ajustes, quadros, en
   return (
     <main>
       <Tabs defaultValue={abaInicial} className="gap-3">
-        <Vidro className="w-fit max-w-full overflow-x-auto p-1.5"><TabsList variant="line" className="gap-1"><TabsTrigger value="conta" className="px-3">Conta</TabsTrigger><TabsTrigger value="envios" className="px-3">Envios</TabsTrigger><TabsTrigger value="aparencia" className="px-3">Aparência</TabsTrigger><TabsTrigger value="conectar" className="px-3">Claude e ChatGPT</TabsTrigger><TabsTrigger value="dados" className="px-3">Dados</TabsTrigger></TabsList></Vidro>
+        <Vidro className="w-fit max-w-full overflow-x-auto p-1.5"><TabsList variant="line" className="gap-1"><TabsTrigger value="conta" className="px-3">Conta</TabsTrigger><TabsTrigger value="envios" className="px-3">Envios</TabsTrigger><TabsTrigger value="aparencia" className="px-3">Aparência</TabsTrigger><TabsTrigger value="conectar" className="px-3">MCP</TabsTrigger><TabsTrigger value="dados" className="px-3">Dados</TabsTrigger></TabsList></Vidro>
         <TabsContent value="conta" className="grid items-start gap-3 lg:grid-cols-2"><Perfil usuario={usuario} /><Senha /><ExcluirConta /></TabsContent>
         <TabsContent value="envios" className="grid gap-3 lg:grid-cols-2"><Envios ajustes={ajustes} /></TabsContent>
         <TabsContent value="aparencia" className="grid gap-3 lg:grid-cols-2"><Aparencia claro={claro} /></TabsContent>
@@ -139,23 +141,24 @@ function Aparencia({ claro }: { claro: boolean }) {
 function Conectar({ endereco }: { endereco: string }) {
   const local = /^http:\/\/(localhost|127\.)/.test(endereco);
   const comando = `claude mcp add --transport http krabbo ${endereco}`;
+  // O Claude aceita nome e endereço no link; o ChatGPT não, então lá é colar.
   const noClaude = `https://claude.ai/customize/connectors?${new URLSearchParams({ modal: "add-custom-connector", connectorName: "Krabbo", connectorUrl: endereco })}`;
-  const copiar = (texto: string) => navigator.clipboard.writeText(texto).then(() => toast("Copiado"), () => toast.error("Não consegui copiar."));
+  const copiar = (texto: string, aviso = "Copiado") => navigator.clipboard.writeText(texto).then(() => toast(aviso), () => toast.error("Não consegui copiar. Selecione o texto e copie na mão."));
   return (
-    <Bloco titulo="Conectar" texto="Pergunte quem precisa de retorno, cadastre leads por print e mude etapas conversando. Ninguém recebe mensagem por aqui: o envio continua sendo seu.">
-      <Campo rotulo="Endereço do conector" id="endereco"><div className="flex gap-2"><Input id="endereco" readOnly value={endereco} onFocus={(e) => e.target.select()} /><Button variant="outline" onClick={() => copiar(endereco)}>Copiar</Button></div></Campo>
-      {local ? (
-        <div className="grid gap-2 text-sm">
-          <p>Rodando no seu computador, funciona no Claude Code. Cole no terminal e depois use /mcp para entrar:</p>
-          <div className="flex items-center gap-2"><code className="min-w-0 flex-1 rounded-lg bg-(--campo) p-2.5 text-xs break-all">{comando}</code><Button variant="outline" onClick={() => copiar(comando)}>Copiar</Button></div>
-          <p className="text-muted-foreground">O app do Claude e o ChatGPT só enxergam o Krabbo depois de publicado na internet.</p>
-        </div>
-      ) : (
-        <div className="flex flex-wrap gap-2">
-          <a href={noClaude} target="_blank" rel="noreferrer" className={buttonVariants()}>Abrir no Claude</a>
-          <a href="https://chatgpt.com/#settings/Connectors" target="_blank" rel="noreferrer" className={buttonVariants({ variant: "outline" })}>Abrir no ChatGPT</a>
-        </div>
-      )}
+    <Bloco titulo="MCP" texto="Cuide dos leads conversando: cadastre por print, pergunte quem precisa de retorno, mude etapas e organize os boards. O envio das mensagens continua sendo seu.">
+      <div className="flex flex-wrap gap-2">
+        <a href={noClaude} target="_blank" rel="noreferrer" className={buttonVariants()}><ClaudeIcon />Conectar ao Claude<ExternalLink /></a>
+        <a href="https://chatgpt.com/#settings/Connectors" target="_blank" rel="noreferrer" onClick={() => void copiar(endereco, "Endereço copiado. Cole no ChatGPT.")} className={buttonVariants({ variant: "outline" })}><ChatGPTIcon />Conectar ao ChatGPT<ExternalLink /></a>
+      </div>
+      <p className="text-sm text-muted-foreground">
+        {local ? "Estes botões só funcionam com o Krabbo publicado: o Claude e o ChatGPT não enxergam o seu computador. Até lá, use o Claude Code, logo abaixo."
+          : "No Claude, confirme e entre com a sua conta do Krabbo. No ChatGPT, ligue o modo de desenvolvedor, crie um conector e cole o endereço."}
+      </p>
+      <Campo rotulo="Endereço do MCP" id="endereco"><div className="flex gap-2"><Input id="endereco" readOnly value={endereco} onFocus={(e) => e.target.select()} /><Button variant="outline" onClick={() => copiar(endereco)}>Copiar</Button></div></Campo>
+      <div className="grid gap-2 text-sm">
+        <p>No Claude Code, cole no terminal e depois use /mcp para entrar:</p>
+        <div className="flex items-center gap-2"><code className="min-w-0 flex-1 rounded-lg bg-(--campo) p-2.5 text-xs break-all">{comando}</code><Button variant="outline" onClick={() => copiar(comando)}>Copiar</Button></div>
+      </div>
     </Bloco>
   );
 }
@@ -168,7 +171,8 @@ function Conexoes({ conexoes }: { conexoes: Props["conexoes"] }) {
         <ul className="grid gap-3">
           {conexoes.map((c) => (
             <li key={c.id} className="flex items-center justify-between gap-3">
-              <span><b className="font-medium">{c.nome}</b><span className="block text-sm text-muted-foreground">{c.usadoEm ? `Usado em ${c.usadoEm.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}` : "Ainda não usado"}</span></span>
+              {/chatgpt|openai/i.test(c.nome) ? <ChatGPTIcon className="size-5 shrink-0" /> : <ClaudeIcon className="size-5 shrink-0" />}
+              <span className="flex-1"><b className="font-medium">{c.nome}</b><span className="block text-sm text-muted-foreground">{c.usadoEm ? `Usado em ${c.usadoEm.toLocaleDateString("pt-BR", { timeZone: "America/Sao_Paulo" })}` : "Ainda não usado"}</span></span>
               <Button variant="outline" disabled={indo} onClick={() => iniciar(async () => { const r = await desconectar(c.id); if (r.ok) toast(`${c.nome} desconectado`); else toast.error(r.erro); })}>Desconectar</Button>
             </li>
           ))}

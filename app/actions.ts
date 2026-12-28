@@ -6,15 +6,15 @@ import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import exemplo from "@/data/exemplo.json";
 import { db, schema } from "@/db";
-import { buscarLeads, buscarQuadros, ehUuid, exigirUsuario } from "@/lib/dados";
-import { ajustesSchema, baseSchema, hojeEmSaoPaulo, leadSchema, nomeDoQuadroSchema, trazerParaHoje, type Ajustes, type Campos, type Etapa, type Lead } from "@/lib/leads";
+import { buscarLeads, ehUuid, exigirUsuario } from "@/lib/dados";
+import { baseSchema, hojeEmSaoPaulo, leadSchema, trazerParaHoje, type Ajustes, type Campos, type Etapa, type Lead } from "@/lib/leads";
 import * as mudancas from "@/lib/mudancas";
 import { meuQuadro, mudar, Recusa } from "@/lib/mudancas";
 import { revokeConnection } from "@/lib/oauth";
 
 export type Resultado = { ok: true; id?: string; quantos?: number } | { ok: false; erro: string };
 
-const { ajustes, lead, quadro } = schema;
+const { lead, quadro } = schema;
 
 async function tentar(trabalho: (usuarioId: string) => Promise<Omit<Extract<Resultado, { ok: true }>, "ok"> | void>): Promise<Resultado> {
   try {
@@ -57,11 +57,7 @@ export async function restaurar(anterior: Lead) {
   return tentar((u) => mudar(u, anterior.id, () => leadSchema.parse(anterior)));
 }
 export async function trocarDeQuadro(id: string, quadroId: string) {
-  return tentar(async (usuarioId) => {
-    await meuQuadro(usuarioId, quadroId);
-    if (!ehUuid(id)) throw new Recusa("Esse lead não existe mais.");
-    await (await db()).update(lead).set({ quadroId }).where(and(eq(lead.id, id), eq(lead.usuarioId, usuarioId)));
-  });
+  return tentar((u) => mudancas.trocarDeQuadro(u, id, quadroId));
 }
 export async function excluirLead(id: string) {
   return tentar(async (usuarioId) => {
@@ -70,17 +66,10 @@ export async function excluirLead(id: string) {
 }
 
 export async function criarQuadro(nome: string) {
-  return tentar(async (usuarioId) => {
-    if ((await buscarQuadros(usuarioId)).length >= 30) throw new Recusa("Você chegou ao limite de 30 boards.");
-    const [novo] = await (await db()).insert(quadro).values({ usuarioId, nome: nomeDoQuadroSchema.parse(nome) }).returning({ id: quadro.id });
-    return { id: novo.id };
-  });
+  return tentar((u) => mudancas.criarQuadro(u, nome));
 }
 export async function renomearQuadro(id: string, nome: string) {
-  return tentar(async (usuarioId) => {
-    await meuQuadro(usuarioId, id);
-    await (await db()).update(quadro).set({ nome: nomeDoQuadroSchema.parse(nome) }).where(and(eq(quadro.id, id), eq(quadro.usuarioId, usuarioId)));
-  });
+  return tentar((u) => mudancas.renomearQuadro(u, id, nome));
 }
 export async function excluirQuadro(id: string) {
   return tentar(async (usuarioId) => {
@@ -90,10 +79,7 @@ export async function excluirQuadro(id: string) {
 }
 
 export async function salvarAjustes(novos: Ajustes) {
-  return tentar(async (usuarioId) => {
-    const dados = ajustesSchema.parse(novos);
-    await (await db()).insert(ajustes).values({ usuarioId, ...dados }).onConflictDoUpdate({ target: ajustes.usuarioId, set: dados });
-  });
+  return tentar((u) => mudancas.salvarAjustes(u, novos));
 }
 
 // Importar o mesmo arquivo duas vezes não duplica: vale o nome com o WhatsApp.

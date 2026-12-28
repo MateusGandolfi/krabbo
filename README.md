@@ -28,7 +28,7 @@ Comecei a oferecer sites para negócios da minha cidade e me perdi em uma semana
 - **Estimado contra cobrado.** Ao fechar, o Krabbo pergunta por quanto foi e compara com a estimativa, mês a mês.
 - **Mensagem pronta, envio humano.** Abre o WhatsApp com o texto escrito. Quem envia é você, com um limite por dia para não virar spam.
 - **Respeita o não.** Quem pediu para não ser contatado sai do board e tem o envio bloqueado.
-- **Conversa com o Claude e o ChatGPT.** Um servidor MCP próprio deixa perguntar "quem precisa de retorno?" ou cadastrar leads a partir de um print.
+- **Conversa com o Claude e o ChatGPT.** Um servidor MCP próprio deixa perguntar "quem precisa de retorno?" cadastrar leads a partir de um print ou organizar os boards. Conecta em um clique, em Configurações → MCP.
 
 <table>
 <tr>
