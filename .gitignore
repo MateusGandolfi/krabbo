@@ -1,0 +1,12 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+
+# Contatos reais: nunca vão para o GitHub.
+data/leads.json
+data/banco*
+data/postgres*
+data/*.tmp

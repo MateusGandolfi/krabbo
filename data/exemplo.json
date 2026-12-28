@@ -1,0 +1,544 @@
+{
+  "leads": [
+    {
+      "id": "exemplo-1",
+      "nome": "Clínica Aurora",
+      "area": "Odontologia",
+      "foco": "Implantes",
+      "prioridade": "A",
+      "whatsapp": "5500900000001",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: o link do site no perfil não abre.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 2500,
+      "minimo": 2000,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviar",
+      "contatoEm": null,
+      "historico": []
+    },
+    {
+      "id": "exemplo-2",
+      "nome": "Studio Pilates Leve",
+      "area": "Bem-estar",
+      "foco": "Pilates e fisioterapia",
+      "prioridade": "A",
+      "whatsapp": "5500900000002",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1600,
+      "minimo": 1280,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviar",
+      "contatoEm": null,
+      "historico": []
+    },
+    {
+      "id": "exemplo-3",
+      "nome": "Padaria Trigo Bom",
+      "area": "Alimentação",
+      "foco": "Encomendas e café",
+      "prioridade": "B",
+      "whatsapp": "5500900000003",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1200,
+      "minimo": 960,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviar",
+      "contatoEm": null,
+      "historico": []
+    },
+    {
+      "id": "exemplo-4",
+      "nome": "Dr. Heitor Exemplo",
+      "area": "Saúde",
+      "foco": "Ortopedia",
+      "prioridade": "B",
+      "whatsapp": "5500900000004",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1900,
+      "minimo": 1520,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviar",
+      "contatoEm": null,
+      "historico": []
+    },
+    {
+      "id": "exemplo-5",
+      "nome": "Pet Amigo",
+      "area": "Pet",
+      "foco": "Banho, tosa e veterinário",
+      "prioridade": "A",
+      "whatsapp": "5500900000005",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1800,
+      "minimo": 1440,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviado",
+      "contatoEm": "2026-12-28",
+      "historico": [
+        {
+          "dia": "2026-12-28",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        }
+      ]
+    },
+    {
+      "id": "exemplo-6",
+      "nome": "Ateliê Linho & Cor",
+      "area": "Moda",
+      "foco": "Roupas sob medida",
+      "prioridade": "B",
+      "whatsapp": "5500900000006",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1500,
+      "minimo": 1200,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviado",
+      "contatoEm": "2026-12-24",
+      "historico": [
+        {
+          "dia": "2026-12-24",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        }
+      ]
+    },
+    {
+      "id": "exemplo-7",
+      "nome": "Academia Pulso",
+      "area": "Bem-estar",
+      "foco": "Musculação e lutas",
+      "prioridade": "B",
+      "whatsapp": "5500900000007",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 2200,
+      "minimo": 1760,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "enviado",
+      "contatoEm": "2026-12-20",
+      "historico": [
+        {
+          "dia": "2026-12-20",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        }
+      ]
+    },
+    {
+      "id": "exemplo-8",
+      "nome": "Dra. Lívia Modelo",
+      "area": "Odontologia",
+      "foco": "Ortodontia",
+      "prioridade": "A",
+      "whatsapp": "5500900000008",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 2000,
+      "minimo": 1600,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "respondeu",
+      "contatoEm": "2026-12-27",
+      "historico": [
+        {
+          "dia": "2026-12-22",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-12-27",
+          "texto": "Pediu exemplos de sites"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-9",
+      "nome": "Café Mirante",
+      "area": "Alimentação",
+      "foco": "Cafeteria e brunch",
+      "prioridade": "A",
+      "whatsapp": "5500900000009",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 2400,
+      "minimo": 1920,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "respondeu",
+      "contatoEm": "2026-12-28",
+      "historico": [
+        {
+          "dia": "2026-12-23",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-12-28",
+          "texto": "Quer cardápio com preços no site"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-10",
+      "nome": "Escola Pequeno Mundo",
+      "area": "Educação",
+      "foco": "Educação infantil",
+      "prioridade": "A",
+      "whatsapp": "5500900000010",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 3800,
+      "minimo": 3040,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "proposta",
+      "contatoEm": "2026-12-26",
+      "historico": [
+        {
+          "dia": "2026-12-15",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-12-26",
+          "texto": "Proposta enviada em PDF"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-11",
+      "nome": "Arquitetura Vão Livre",
+      "area": "Arquitetura",
+      "foco": "Projetos residenciais",
+      "prioridade": "A",
+      "whatsapp": "5500900000011",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 4200,
+      "minimo": 3360,
+      "cobrado": null,
+      "fechadoEm": null,
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "proposta",
+      "contatoEm": "2026-12-23",
+      "historico": [
+        {
+          "dia": "2026-12-12",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-12-23",
+          "texto": "Pediu prazo menor"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-12",
+      "nome": "Barbearia Navalha",
+      "area": "Beleza",
+      "foco": "Corte e barba",
+      "prioridade": "A",
+      "whatsapp": "5500900000012",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1400,
+      "minimo": 1120,
+      "cobrado": 1700,
+      "fechadoEm": "2026-12-18",
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "fechado",
+      "contatoEm": "2026-12-18",
+      "historico": [
+        {
+          "dia": "2026-12-08",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-12-18",
+          "texto": "Fechou o site com agendamento"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-13",
+      "nome": "Estúdio Foco",
+      "area": "Fotografia",
+      "foco": "Ensaios e eventos",
+      "prioridade": "B",
+      "whatsapp": "5500900000013",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 2600,
+      "minimo": 2080,
+      "cobrado": 2400,
+      "fechadoEm": "2026-12-05",
+      "entregueEm": null,
+      "nota": "",
+      "etapa": "fechado",
+      "contatoEm": "2026-12-05",
+      "historico": [
+        {
+          "dia": "2026-11-20",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-12-05",
+          "texto": "Aprovou o layout"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-14",
+      "nome": "Oficina Ponto Certo",
+      "area": "Automotivo",
+      "foco": "Mecânica geral",
+      "prioridade": "B",
+      "whatsapp": "5500900000014",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1800,
+      "minimo": 1440,
+      "cobrado": 1800,
+      "fechadoEm": "2026-10-20",
+      "entregueEm": "2026-11-24",
+      "nota": "",
+      "etapa": "entregue",
+      "contatoEm": "2026-11-24",
+      "historico": [
+        {
+          "dia": "2026-10-06",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-11-24",
+          "texto": "Site no ar"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-15",
+      "nome": "Doces da Nina",
+      "area": "Alimentação",
+      "foco": "Bolos para festa",
+      "prioridade": "A",
+      "whatsapp": "5500900000015",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 1300,
+      "minimo": 1040,
+      "cobrado": 1500,
+      "fechadoEm": "2026-09-12",
+      "entregueEm": "2026-10-02",
+      "nota": "",
+      "etapa": "entregue",
+      "contatoEm": "2026-10-02",
+      "historico": [
+        {
+          "dia": "2026-09-02",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-10-02",
+          "texto": "Site no ar"
+        }
+      ]
+    },
+    {
+      "id": "exemplo-16",
+      "nome": "Clínica Bem Viver",
+      "area": "Saúde",
+      "foco": "Clínica geral",
+      "prioridade": "A",
+      "whatsapp": "5500900000016",
+      "telefone": "",
+      "endereco": "Rua Exemplo, 100",
+      "achado": "Exemplo fictício: não tem site próprio.",
+      "oferta": "Site de uma página com serviços, localização e WhatsApp.",
+      "conserto": "",
+      "confirmar": "Se o número é da recepção.",
+      "mensagem": "Oi, tudo bem? Vi seu perfil e notei que não achei um site seu. Hoje quem procura você no Google chega por onde?",
+      "fontes": [
+        "https://example.com"
+      ],
+      "preco": 3200,
+      "minimo": 2560,
+      "cobrado": 3000,
+      "fechadoEm": "2026-08-20",
+      "entregueEm": "2026-09-18",
+      "nota": "",
+      "etapa": "entregue",
+      "contatoEm": "2026-09-18",
+      "historico": [
+        {
+          "dia": "2026-08-05",
+          "texto": "Primeira mensagem enviada",
+          "envio": true
+        },
+        {
+          "dia": "2026-09-18",
+          "texto": "Site no ar"
+        }
+      ]
+    }
+  ]
+}
