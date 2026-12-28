@@ -1,0 +1,66 @@
+/* Só transform e opacity são animados. O repouso é o desenho pronto, então com "reduzir
+   movimento" a cena aparece inteira. Dentro do caranguejo, 1px é uma unidade do ícone. */
+.cena { --gx: 0; --gy: 0; }
+.chao { fill: var(--muted); }
+.papel { fill: var(--popover); stroke: var(--border); stroke-width: 2; }
+.coluna { fill: var(--muted); }
+.linha { fill: var(--input); }
+
+.pupila { transform: translate(calc(var(--gx) * 1.5px), calc(var(--gy) * 1.5px)); transition: transform .2s ease-out; }
+.sorriso, .triste { fill: none; stroke: #fff; stroke-width: 1.1; stroke-linecap: round; }
+.alegre { fill: #fff; }
+.triste, .alegre { opacity: 0; }
+.cena:not([data-humor="calmo"]) .sorriso { opacity: 0; }
+.cena[data-humor="erro"] .triste, .cena[data-humor="sucesso"] .alegre { opacity: 1; }
+
+/* Garras: abrem e fecham, e tampam os olhos enquanto a senha é digitada. */
+.garra { stroke: transparent; stroke-width: .9; stroke-linejoin: round; paint-order: stroke; transition: transform .4s cubic-bezier(.34, 1.4, .64, 1), stroke .2s; }
+.cena[data-tampados] .garra { stroke: #5c060d; }
+.esquerda { transform-origin: 12px 21px; }
+.direita { transform-origin: 52px 21px; }
+.esquerda .dedo { transform-origin: 4px 27px; animation: pinca-e 4.2s 2s ease-in-out infinite; }
+.direita .dedo { transform-origin: 60px 27px; animation: pinca-d 4.2s 2.4s ease-in-out infinite; }
+.cena[data-tampados] .esquerda { transform: translate(12.5px, 18.5px) rotate(14deg) scale(.66); }
+.cena[data-tampados] .direita { transform: translate(-12.5px, 18.5px) rotate(-14deg) scale(.66); }
+.cena[data-tampados][data-espiando] .direita { transform: translate(-7px, 27px) rotate(-14deg) scale(.66); }
+
+/* Entrada */
+.caranguejo { transform-origin: 32px 57px; animation: chega .8s cubic-bezier(.22, 1.3, .36, 1) backwards; }
+.surge { transform-box: fill-box; transform-origin: 50% 100%; animation: surge .6s .5s cubic-bezier(.34, 1.5, .64, 1) backwards; }
+.depois { animation-delay: .7s; }
+
+/* Vida */
+.respira { animation: boia 3.2s 1s ease-in-out infinite; }
+.flutua { animation: flutua 5s 1.2s ease-in-out infinite; }
+.outroRitmo { animation-duration: 4.2s; }
+.olho { transform-box: fill-box; transform-origin: center; animation: pisca 4.6s 2s infinite; }
+.patas { transform-origin: 32px 48px; animation: passo 2.4s 1.4s ease-in-out infinite; }
+.outroPasso { animation-delay: 2.6s; }
+.cartao { animation: anda 6s 1.6s cubic-bezier(.5, 0, .2, 1) infinite; }
+.pontos path { animation: digita 1.5s 1.4s ease-in-out infinite; }
+.pontos path:nth-child(2) { animation-delay: 1.6s; }
+.pontos path:nth-child(3) { animation-delay: 1.8s; }
+
+/* Reações */
+.cena[data-humor="erro"] .caranguejo { animation: treme .5s ease-in-out; }
+.cena[data-humor="sucesso"] .caranguejo { animation: pula .55s cubic-bezier(.3, 0, .4, 1) infinite; }
+.cena[data-humor="sucesso"] .dedo { animation-duration: .5s; animation-delay: 0s; }
+
+/* Formulário em cascata. --espera segura a entrada enquanto a pinça ainda cobre a tela. */
+.sobe > * { animation: sobe .55s var(--espera, 0s) cubic-bezier(.22, 1, .36, 1) backwards; }
+.sobe > :nth-child(2) { animation-delay: calc(var(--espera, 0s) + .07s); }
+.sobe > :nth-child(3) { animation-delay: calc(var(--espera, 0s) + .14s); }
+
+@keyframes chega { from { transform: translateY(30px) scale(.7); opacity: 0; } }
+@keyframes surge { from { transform: translateY(24px) scale(.6); opacity: 0; } }
+@keyframes sobe { from { transform: translateY(24px); opacity: 0; } }
+@keyframes boia { 50% { transform: translateY(-1px); } }
+@keyframes flutua { 50% { transform: translateY(-7px); } }
+@keyframes pisca { 0%, 94%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes passo { 0%, 60%, 100% { transform: none; } 70%, 90% { transform: rotate(3deg); } 80% { transform: rotate(-2deg); } }
+@keyframes pinca-e { 0%, 70%, 86%, 100% { transform: none; } 78%, 94% { transform: rotate(16deg); } }
+@keyframes pinca-d { 0%, 70%, 86%, 100% { transform: none; } 78%, 94% { transform: rotate(-16deg); } }
+@keyframes anda { 0%, 18% { transform: none; opacity: 1; } 30%, 48% { transform: translateX(48px); opacity: 1; } 60%, 84% { transform: translateX(96px); opacity: 1; } 92% { transform: translateX(96px); opacity: 0; } 93% { transform: none; opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes digita { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-6px); opacity: 1; } }
+@keyframes treme { 20%, 60% { transform: rotate(-4deg); } 40%, 80% { transform: rotate(4deg); } }
+@keyframes pula { 0%, 100% { transform: scale(1.03, .95); } 50% { transform: translateY(-7px) scale(.98, 1.03); } }

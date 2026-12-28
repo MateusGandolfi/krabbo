@@ -1,0 +1,7 @@
+.cortina { position: fixed; inset: 0; z-index: 60; overflow: clip; visibility: hidden; display: grid; place-items: center; }
+/* Cada lâmina passa do meio e a serra de uma cobre a da outra, sem fresta. */
+.lamina { position: absolute; inset-block: 0; width: 58%; will-change: transform; }
+.esquerda { left: 0; background: linear-gradient(120deg, #cc161e, #a40e16); clip-path: polygon(0 0, 88% 0, 100% 12.5%, 88% 25%, 100% 37.5%, 88% 50%, 100% 62.5%, 88% 75%, 100% 87.5%, 88% 100%, 0 100%); z-index: 1; }
+.direita { right: 0; background: linear-gradient(240deg, #a40e16, #7d0810); }
+.marca { position: relative; z-index: 2; width: min(38vw, 13rem); color: #fff; opacity: 0; scale: .4; transition: scale .3s cubic-bezier(.34, 1.6, .64, 1), opacity .12s; }
+.cortina[data-fechada] .marca { opacity: 1; scale: 1; transition-delay: .26s; }

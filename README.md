@@ -41,6 +41,10 @@ Comecei a oferecer sites para negócios da minha cidade e me perdi em uma semana
 </tr>
 </table>
 
+<img src="docs/login.png" alt="Login com o caranguejo do Krabbo ao lado do formulário">
+
+No login, o caranguejo acompanha o que você digita, tampa os olhos com as garras na hora da senha e espia se você mandar mostrar. A troca de tela é uma pinça que fecha e abre.
+
 ## Por dentro
 
 | | |

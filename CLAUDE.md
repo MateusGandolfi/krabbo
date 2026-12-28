@@ -8,4 +8,6 @@
 - O Krabbo nunca envia mensagem: abre o WhatsApp e a pessoa envia. "Não contatar" bloqueia o envio e só volta pelo app, não pelo MCP.
 - O valor cobrado é sempre informado pela pessoa, nunca copiado da estimativa.
 - Visual: preto com vermelho discreto, só a barra lateral é vermelho cheio, botões neutros. Vidro é `components/app/vidro.tsx` (refração, só no Chromium) mais `.vidro` no CSS. Sem formas no fundo e sem vidro dentro de vidro.
+- Referência de interface: o app Controle Financeiro do Mateus. Login animado (`palco.tsx` + `cena.tsx`, o caranguejo do ícone reage ao foco e à digitação; o formulário só chama `usePalco().reagir`), troca de tela com `usePinca()` (`pinca.tsx`, no layout raiz), tema no canto direito do topo e Configurações em cartões, sem abas.
+- O caminho principal para cadastrar e editar é o MCP. Importar arquivo é provisório e vai sair: não amplie.
 - Textos em português do Brasil.

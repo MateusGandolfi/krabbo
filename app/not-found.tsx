@@ -1,17 +1,19 @@
-import Link from "next/link";
-import { Marca } from "@/components/app/marca";
-import { Vidro } from "@/components/app/vidro";
+import type { Metadata } from "next";
+import { Cena } from "@/components/app/cena";
+import { LinkComPinca } from "@/components/app/pinca";
 import { buttonVariants } from "@/components/ui/button";
+
+export const metadata: Metadata = { title: "Página não encontrada" };
 
 export default function NaoEncontrada() {
   return (
-    <main className="grid min-h-dvh place-items-center p-4">
-      <Vidro className="grid max-w-md justify-items-center gap-4 p-10 text-center">
-        <Marca className="size-20" />
-        <h1 className="text-2xl font-semibold">Essa página não existe</h1>
-        <p className="text-muted-foreground">O endereço mudou ou o lead foi excluído.</p>
-        <Link href="/" className={buttonVariants()}>Voltar ao início</Link>
-      </Vidro>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 overflow-x-clip p-6 text-center">
+      <Cena humor="erro" />
+      <div>
+        <h1 className="text-3xl font-semibold tracking-tight">Essa página não existe</h1>
+        <p className="mt-1.5 text-muted-foreground">O endereço mudou ou o lead foi excluído.</p>
+      </div>
+      <LinkComPinca href="/" className={buttonVariants()}>Voltar ao início</LinkComPinca>
     </main>
   );
 }

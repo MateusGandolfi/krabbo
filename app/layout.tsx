@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import { cookies } from "next/headers";
 import { Fundo } from "@/components/app/fundo";
+import { Pinca } from "@/components/app/pinca";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
@@ -22,7 +23,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
     <html lang="pt-BR" className={`${fonte.variable} ${tema}`}>
       <body>
         <Fundo />
-        <TooltipProvider>{children}</TooltipProvider>
+        <TooltipProvider><Pinca>{children}</Pinca></TooltipProvider>
         <Toaster position="bottom-center" theme={tema} />
       </body>
     </html>

@@ -15,8 +15,8 @@ export function ComecarBoard({ quadroId }: { quadroId?: string }) {
       <h2 className="text-2xl font-semibold tracking-tight">Comece pelos seus leads</h2>
       <p className="text-muted-foreground">Cadastre conversando pelo MCP, crie o primeiro no board ou veja como fica com contatos fictícios.</p>
       <div className="flex flex-wrap justify-center gap-2">
-        <Link href="/configuracoes?aba=conectar" className={buttonVariants()}>Conectar MCP</Link>
-        <Link href="/configuracoes?aba=dados" className={buttonVariants({ variant: "outline" })}>Importar arquivo</Link>
+        <Link href="/configuracoes#mcp" className={buttonVariants()}>Conectar MCP</Link>
+        <Link href="/configuracoes#dados" className={buttonVariants({ variant: "outline" })}>Importar arquivo</Link>
         <Link href={quadroId ? `/boards/${quadroId}` : "/boards"} className={buttonVariants({ variant: "outline" })}>Ir para o board</Link>
         {quadroId && (
           <Button variant="outline" disabled={enviando} onClick={() => iniciar(async () => {

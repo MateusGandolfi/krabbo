@@ -9,7 +9,7 @@ export async function responderConexao(formulario: FormData) {
   const usuario = await exigirUsuario();
   // O pedido é conferido de novo: não vale o que a página mostrou.
   const pedido = await parseAuthorizeRequest(Object.fromEntries(new URLSearchParams(String(formulario.get("query")))), getOrigin(await headers()));
-  if ("error" in pedido) redirect("/configuracoes?aba=conectar");
+  if ("error" in pedido) redirect("/configuracoes#mcp");
 
   const url = new URL(pedido.request.redirectUri);
   if (formulario.get("decisao") === "sim") url.searchParams.set("code", await issueCode(usuario.id, pedido.request));

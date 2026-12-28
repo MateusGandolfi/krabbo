@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Fragment } from "react";
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
 import { SidebarTrigger } from "@/components/ui/sidebar";
+import { Tema } from "./tema";
 import { Vidro } from "./vidro";
 
 export function Topo({ trilha = [], atual, children }: { trilha?: { nome: string; href: string }[]; atual: string; children?: React.ReactNode }) {
@@ -20,6 +21,7 @@ export function Topo({ trilha = [], atual, children }: { trilha?: { nome: string
         </BreadcrumbList>
       </Breadcrumb>
       {children}
+      <Tema />
     </Vidro>
   );
 }
