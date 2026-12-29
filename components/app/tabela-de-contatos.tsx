@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -8,12 +7,17 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { celular, haQuanto, reais } from "@/lib/formato";
 import { calorDe, ETAPAS, FORA, nomeDaEtapa, type Lead } from "@/lib/leads";
 import { FiltroDePrioridade } from "./filtro-de-prioridade";
+import { LinkDoLead, ModalDoLead, useLeadAberto } from "./modal-do-lead";
 import { Topo } from "./topo";
 import { Vidro } from "./vidro";
 
 const ETAPAS_DO_FILTRO: Record<string, string> = { "": "Todas as etapas", ...Object.fromEntries([...ETAPAS, ...FORA].map((e) => [e.id, e.nome])) };
 
-export function TabelaDeContatos({ leads, quadros, hoje }: { leads: (Lead & { quadroId: string })[]; quadros: Record<string, string>; hoje: string }) {
+type Props = { leads: (Lead & { quadroId: string })[]; quadros: { id: string; nome: string }[]; hoje: string; manutencao: string; noLimite: boolean };
+
+export function TabelaDeContatos({ leads, quadros, hoje, manutencao, noLimite }: Props) {
+  const { leadAberto, abrir, fechar } = useLeadAberto();
+  const aberto = leads.find((l) => l.id === leadAberto);
   const [busca, setBusca] = useState("");
   const [etapa, setEtapa] = useState("");
   const [prioridade, setPrioridade] = useState("");
@@ -42,10 +46,10 @@ export function TabelaDeContatos({ leads, quadros, hoje }: { leads: (Lead & { qu
                   const calor = calorDe(l, hoje);
                   return (
                     <TableRow key={l.id} className="relative">
-                      <TableCell className="py-3 whitespace-normal"><Link href={`/boards/${l.quadroId}/${l.id}`} className="font-medium after:absolute after:inset-0">{l.nome}</Link><span className="block text-muted-foreground">{l.foco || l.area}</span></TableCell>
+                      <TableCell className="py-3 whitespace-normal"><LinkDoLead id={l.id} abrir={abrir} className="font-medium after:absolute after:inset-0">{l.nome}</LinkDoLead><span className="block text-muted-foreground">{l.foco || l.area}</span></TableCell>
                       <TableCell>{nomeDaEtapa(l.etapa)}</TableCell>
                       <TableCell className="max-lg:hidden">{l.prioridade}</TableCell>
-                      <TableCell className="max-lg:hidden">{quadros[l.quadroId]}</TableCell>
+                      <TableCell className="max-lg:hidden">{quadros.find((q) => q.id === l.quadroId)?.nome}</TableCell>
                       <TableCell className="tabular-nums max-md:hidden">{celular(l.whatsapp) || "Sem número"}</TableCell>
                       <TableCell className="max-md:hidden">{calor ? haQuanto(calor.dias) : ""}</TableCell>
                       <TableCell className="text-right tabular-nums max-sm:hidden">{l.cobrado ?? l.preco ? reais(l.cobrado ?? l.preco) : ""}</TableCell>
@@ -57,6 +61,7 @@ export function TabelaDeContatos({ leads, quadros, hoje }: { leads: (Lead & { qu
           )}
         </Vidro>
       </main>
+      <ModalDoLead lead={aberto} quadroId={aberto?.quadroId ?? ""} quadros={quadros} manutencao={manutencao} hoje={hoje} noLimite={noLimite} fechar={fechar} />
     </>
   );
 }

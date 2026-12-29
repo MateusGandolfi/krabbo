@@ -95,7 +95,7 @@ export default async function Pagina({ searchParams }: { searchParams: Promise<{
   );
 }
 
-const linkDo = (l: object) => { const { quadroId, id } = l as LeadNoQuadro; return `/boards/${quadroId}/${id}`; };
+const linkDo = (l: object) => { const { quadroId, id } = l as LeadNoQuadro; return `/boards/${quadroId}?lead=${id}`; };
 
 function Painel({ titulo, detalhe, className, children }: { titulo: string; detalhe: string; className?: string; children: React.ReactNode }) {
   return <Vidro className={className}><section className="p-5 sm:p-6"><h2 className="font-semibold">{titulo}</h2><p className="mb-4 text-sm text-muted-foreground">{detalhe}</p>{children}</section></Vidro>;

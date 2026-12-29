@@ -1,4 +1,4 @@
-import { calorDe, foiFechado, somaDe, type Lead } from "./leads.ts";
+import { calorDe, foiFechado, FORA, somaDe, type Lead } from "./leads.ts";
 
 // Os números do painel, todos tirados dos leads. Puro, para testar sem banco.
 
@@ -9,7 +9,8 @@ export function resumir(leads: Lead[], hoje: string) {
   const estimado = comValor.reduce((n, l) => n + l.preco, 0);
   const cobrado = comValor.reduce((n, l) => n + l.cobrado!, 0);
   return {
-    contatados: leads.filter((l) => l.etapa !== "enviar" && (l.etapa !== "bloqueado" || l.historico.some((h) => h.envio))).length,
+    // Quem saiu do funil sem nunca ter recebido mensagem não conta.
+    contatados: leads.filter((l) => l.etapa !== "enviar" && (!FORA.some((f) => f.id === l.etapa) || l.contatoEm !== null || l.historico.some((h) => h.envio))).length,
     semRetorno: nas("enviado").length,
     fechados: fechados.length,
     entregues: nas("entregue").length,

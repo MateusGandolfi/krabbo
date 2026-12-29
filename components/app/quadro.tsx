@@ -2,7 +2,6 @@
 
 import { DndContext, DragOverlay, KeyboardSensor, MouseSensor, TouchSensor, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { Plus, Search } from "lucide-react";
-import Link from "next/link";
 import { startTransition, useOptimistic, useState } from "react";
 import { toast } from "sonner";
 import { moverLead, restaurar } from "@/app/actions";
@@ -15,12 +14,16 @@ import { cn } from "@/lib/utils";
 import { DialogoDeLead } from "./dialogo-de-lead";
 import { DialogoDeValor } from "./dialogo-de-valor";
 import { FiltroDePrioridade } from "./filtro-de-prioridade";
+import { LinkDoLead, ModalDoLead, useLeadAberto } from "./modal-do-lead";
 import { Topo } from "./topo";
 import { refratar } from "./vidro";
 
 const PESO = { A: 0, B: 1, C: 2 };
 
-export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { id: string; nome: string }; leads: Lead[]; hoje: string; enviosHoje: number; limite: number }) {
+type Props = { quadro: { id: string; nome: string }; quadros: { id: string; nome: string }[]; leads: Lead[]; hoje: string; enviosHoje: number; limite: number; manutencao: string };
+
+export function Quadro({ quadro, quadros, leads, hoje, enviosHoje, limite, manutencao }: Props) {
+  const { leadAberto, abrir, fechar } = useLeadAberto();
   const [lista, trocar] = useOptimistic(leads, (atuais, novo: Lead) => atuais.map((l) => (l.id === novo.id ? novo : l)));
   const [busca, setBusca] = useState("");
   const [prioridade, setPrioridade] = useState("");
@@ -94,7 +97,7 @@ export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { 
             const soma = daEtapa.reduce((n, l) => n + (l.cobrado ?? l.preco), 0);
             return (
               <Coluna key={e.id} id={e.id} nome={e.nome} quantos={daEtapa.length} soma={soma}>
-                {daEtapa.map((l) => <Cartao key={l.id} lead={l} hoje={hoje} href={`/boards/${quadro.id}/${l.id}`} />)}
+                {daEtapa.map((l) => <Cartao key={l.id} lead={l} hoje={hoje} abrir={abrir} />)}
                 {e.id === "enviar" && !filtrando && <li><button onClick={() => setCriando(true)} className="flex h-10 w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed text-sm text-muted-foreground hover:bg-accent hover:text-foreground"><Plus className="size-4" /> Novo lead</button></li>}
                 {(e.id !== "enviar" || filtrando) && daEtapa.length === 0 && <li className="px-2 py-1 text-sm text-muted-foreground">{filtrando ? "Nada com esse filtro" : "Solte um cartão aqui"}</li>}
               </Coluna>
@@ -105,13 +108,14 @@ export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { 
       </DndContext>
 
       <DialogoDeLead aberto={criando} mudar={setCriando} quadroId={quadro.id} areas={[...new Set(lista.map((l) => l.area).filter(Boolean))]} />
+      <ModalDoLead lead={leads.find((l) => l.id === leadAberto)} quadroId={quadro.id} quadros={quadros} manutencao={manutencao} hoje={hoje} noLimite={enviosHoje >= limite} fechar={fechar} />
       <DialogoDeValor lead={fechou} fechar={() => setFechou(undefined)} />
       <Dialog open={vendoFora} onOpenChange={setVendoFora}>
         <DialogContent>
           <DialogTitle>Fora do board</DialogTitle>
           {fora.length === 0 ? <p className="text-muted-foreground">Quem não tem interesse ou pediu para não ser contatado aparece aqui.</p> : (
             <ul className="-mx-2">{fora.map((l) => (
-              <li key={l.id}><Link href={`/boards/${quadro.id}/${l.id}`} className="flex justify-between gap-4 rounded-lg px-2 py-2.5 hover:bg-accent"><b className="truncate font-medium">{l.nome}</b><span className="shrink-0 text-muted-foreground">{nomeDaEtapa(l.etapa)}</span></Link></li>
+              <li key={l.id}><LinkDoLead id={l.id} abrir={(id) => { setVendoFora(false); abrir(id); }} className="flex justify-between gap-4 rounded-lg px-2 py-2.5 hover:bg-accent"><b className="truncate font-medium">{l.nome}</b><span className="shrink-0 text-muted-foreground">{nomeDaEtapa(l.etapa)}</span></LinkDoLead></li>
             ))}</ul>
           )}
         </DialogContent>
@@ -132,14 +136,14 @@ function Coluna({ id, nome, quantos, soma, children }: { id: Etapa; nome: string
   );
 }
 
-function Cartao({ lead, hoje, href }: { lead: Lead; hoje: string; href: string }) {
+function Cartao({ lead, hoje, abrir }: { lead: Lead; hoje: string; abrir: (id: string) => void }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: lead.id });
   return (
     <li>
-      <Link ref={setNodeRef} href={href} draggable={false} {...attributes} {...listeners} role={undefined}
+      <LinkDoLead ref={setNodeRef} id={lead.id} abrir={abrir} draggable={false} {...attributes} {...listeners} role={undefined}
         className={cn("block touch-manipulation rounded-2xl outline-none select-none [-webkit-touch-callout:none] focus-visible:ring-3 focus-visible:ring-ring/60", isDragging && "opacity-35")}>
         <Miolo lead={lead} hoje={hoje} />
-      </Link>
+      </LinkDoLead>
     </li>
   );
 }

@@ -17,7 +17,8 @@ test("compara estimado e cobrado só de quem tem o valor", () => {
   assert.deepEqual(r.retornar.map((x) => [x.lead.id, x.dias]), [["a", 8]]);
 });
 
-test("bloquear quem nunca recebeu mensagem não conta como contatado", () => {
+test("sair do funil sem ter recebido mensagem não conta como contatado", () => {
+  assert.equal(resumir([mover(novo("a", 1), "perdido", "2026-12-20"), mover(enviado, "perdido", "2026-12-21")], "2026-12-28").contatados, 1);
   assert.equal(resumir([mover(novo("a", 1), "bloqueado", "2026-12-20"), mover(enviado, "bloqueado", "2026-12-21")], "2026-12-28").contatados, 1);
 });
 
