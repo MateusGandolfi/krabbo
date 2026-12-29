@@ -21,6 +21,8 @@ export default async function Layout({ children }: { children: React.ReactNode }
   const tema = (await cookies()).get("tema")?.value === "claro" ? "light" : "dark";
   return (
     <html lang="pt-BR" className={`${fonte.variable} ${tema}`}>
+      {/* O Krabbo já tem tema escuro. O Dark Reader mexeria no HTML antes do React e daria erro de hidratação. */}
+      <head><meta name="darkreader-lock" /></head>
       <body>
         <Fundo />
         <TooltipProvider><Pinca>{children}</Pinca></TooltipProvider>

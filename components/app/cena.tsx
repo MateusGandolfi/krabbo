@@ -17,9 +17,9 @@ function Garra({ lado, tons }: { lado: "esquerda" | "direita"; tons: [string, st
   );
 }
 
-export function Cena({ humor, olhosTampados = false, espiando = false, ref }: { humor: Humor; olhosTampados?: boolean; espiando?: boolean; ref?: Ref<SVGSVGElement> }) {
+export function Cena({ humor, olhosFechados = false, espiando = false, ref }: { humor: Humor; olhosFechados?: boolean; espiando?: boolean; ref?: Ref<SVGSVGElement> }) {
   return (
-    <svg ref={ref} viewBox="0 60 760 370" aria-hidden data-humor={humor} data-tampados={olhosTampados || undefined} data-espiando={espiando || undefined}
+    <svg ref={ref} viewBox="0 60 760 370" aria-hidden data-humor={humor} data-fechados={olhosFechados || undefined} data-espiando={espiando || undefined}
       className={`${estilo.cena} h-[min(30dvh,15rem)] w-full overflow-visible lg:h-auto lg:max-h-[58dvh] lg:max-w-4xl`}>
       <ellipse className={estilo.chao} cx="380" cy="412" rx="250" ry="9" />
 
@@ -52,21 +52,21 @@ export function Cena({ humor, olhosTampados = false, espiando = false, ref }: { 
             <polygon points="53,41 62,45 50,46" fill={ESCURO} /><polygon points="48,48 55,57 42,53" fill={ESCURO} />
           </g>
           <g className={estilo.respira}>
-            <polygon points="32,28 32,52 23,52 13,37" fill={VERMELHO} />
-            <polygon points="32,28 32,52 41,52 51,37" fill={ESCURO} />
+            <polygon points="32,28 51,37 41,52 23,52 13,37" fill={VERMELHO} />
+            <polygon points="32,28 51,37 13,37" fill={CLARO} opacity=".35" />
             <g className={estilo.rosto}>
-              {[25.5, 38.5].map((x) => (
-                <g key={x} className={estilo.olho}>
-                  <circle cx={x} cy="39.5" r="3.3" fill="#fff" />
-                  <circle className={estilo.pupila} cx={x} cy="39.5" r="1.7" fill="#1a0b0c" />
-                </g>
-              ))}
-              <path className={estilo.sorriso} d="M29.6 46.2q2.4 2.3 4.8 0" />
-              <path className={estilo.triste} d="M29.6 47.8q2.4-2.3 4.8 0" />
-              <path className={estilo.alegre} d="M29 45.4h6q-.5 3.8-3 3.8t-3-3.8Z" />
+              <g className={estilo.abertos}>
+                <ellipse className={estilo.olho} cx="25.6" cy="41" rx="1.7" ry="2.3" />
+                <ellipse className={`${estilo.olho} ${estilo.olhoDireito}`} cx="38.4" cy="41" rx="1.7" ry="2.3" />
+              </g>
+              <path className={estilo.fechado} d="M23.3 41q2.3 1.9 4.6 0" />
+              <path className={`${estilo.fechado} ${estilo.fechadoDireito}`} d="M36.1 41q2.3 1.9 4.6 0" />
+              <path className={estilo.sorriso} d="M29.4 45.6q2.6 2.6 5.2 0" />
+              <path className={estilo.triste} d="M29.8 47.6q2.2-2.3 4.4 0" />
+              <path className={estilo.alegre} d="M28.9 45h6.2q-.5 4.1-3.1 4.1t-3.1-4.1Z" />
             </g>
             <Garra lado="esquerda" tons={[CLARO, VERMELHO, ESCURO]} />
-            <Garra lado="direita" tons={[VERMELHO, ESCURO, ESCURO]} />
+            <Garra lado="direita" tons={[CLARO, VERMELHO, ESCURO]} />
           </g>
         </g>
       </g>

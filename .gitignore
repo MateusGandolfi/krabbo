@@ -10,3 +10,4 @@ data/leads.json
 data/banco*
 data/postgres*
 data/*.tmp
+.neon

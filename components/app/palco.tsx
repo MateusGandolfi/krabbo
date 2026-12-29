@@ -51,7 +51,7 @@ export function Palco({ children }: { children: React.ReactNode }) {
       <div className="relative flex min-h-dvh flex-col overflow-x-clip lg:grid lg:grid-cols-2">
         <div className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-3 z-20 lg:top-5 lg:right-5"><Tema /></div>
         <div className={cn("flex flex-col items-center justify-center pt-[max(1rem,env(safe-area-inset-top))] lg:p-10", trocado && "lg:order-last")}>
-          <Cena ref={cena} humor={estado.caminho === caminho ? estado.humor : "calmo"} olhosTampados={naSenha} espiando={espiando} />
+          <Cena ref={cena} humor={estado.caminho === caminho ? estado.humor : "calmo"} olhosFechados={naSenha} espiando={espiando} />
           <p className="mt-6 hidden max-w-[22ch] text-center text-3xl font-semibold tracking-tight text-balance lg:block 2xl:text-4xl">Do primeiro oi à entrega, sem perder ninguém.</p>
         </div>
         <main

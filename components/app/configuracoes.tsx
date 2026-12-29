@@ -1,6 +1,6 @@
 "use client";
 
-import { Database, ExternalLink, KeyRound, LogOut, MessageCircle, Send, User, UserX, type LucideIcon } from "lucide-react";
+import { Database, ExternalLink, KeyRound, LogOut, MessageCircle, Send, Trash2, User, UserX, type LucideIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { toast } from "sonner";
@@ -22,7 +22,7 @@ type Props = { usuario: { nome: string; email: string }; ajustes: Ajustes; quadr
 export function Configuracoes({ usuario, ajustes, quadros, endereco, conexoes }: Props) {
   const router = useRouter();
   return (
-    <main className="grid gap-3">
+    <main className="flex min-h-[calc(100dvh-5.5rem)] flex-col">
       <div className="gap-3 *:mb-3 *:break-inside-avoid lg:columns-2 2xl:columns-3">
         <Conectar endereco={endereco} conexoes={conexoes} />
         <Perfil usuario={usuario} />
@@ -37,7 +37,7 @@ export function Configuracoes({ usuario, ajustes, quadros, endereco, conexoes }:
         <Bloco icone={KeyRound} titulo="Senha" acao={<TrocarSenha />} />
         <Bloco icone={UserX} titulo="Excluir conta" acao={<ExcluirConta />} />
       </div>
-      <Button variant="ghost" className="w-fit" onClick={async () => { await conta.signOut(); router.replace("/entrar"); router.refresh(); }}><LogOut /> Sair</Button>
+      <Button variant="outline" className="mt-auto mb-2 w-fit" onClick={async () => { await conta.signOut(); router.replace("/entrar"); router.refresh(); }}><LogOut /> Sair</Button>
     </main>
   );
 }
@@ -52,14 +52,14 @@ function Bloco({ id, icone: Icone, titulo, texto, acao, children }: { id?: strin
   );
 }
 
-function Formulario({ enviar, botao, children }: { enviar: (d: FormData, form: HTMLFormElement) => Promise<string | void>; botao: string; children: React.ReactNode }) {
+function Formulario({ enviar, botao, perigo, bloqueado, children }: { enviar: (d: FormData, form: HTMLFormElement) => Promise<string | void>; botao: string; perigo?: boolean; bloqueado?: boolean; children: React.ReactNode }) {
   const [erro, setErro] = useState("");
   const [salvando, iniciar] = useTransition();
   return (
     <form noValidate className="grid gap-4" onSubmit={(e) => { e.preventDefault(); const form = e.currentTarget; const d = new FormData(form); iniciar(async () => setErro((await enviar(d, form)) ?? "")); }}>
       {children}
       {erro && <p role="alert" className="text-sm font-medium">{erro}</p>}
-      <Button type="submit" className="w-fit" disabled={salvando}>{botao}</Button>
+      <Button type="submit" variant={perigo ? "destructive" : "default"} className="w-fit" disabled={salvando || bloqueado}>{perigo && <Trash2 />}{botao}</Button>
     </form>
   );
 }
@@ -110,13 +110,14 @@ function TrocarSenha() {
 function ExcluirConta() {
   const router = useRouter();
   const [aberto, setAberto] = useState(false);
+  const [ciente, setCiente] = useState(false);
   return (
-    <Dialog open={aberto} onOpenChange={setAberto}>
-      <Button variant="outline" onClick={() => setAberto(true)}>Excluir</Button>
+    <Dialog open={aberto} onOpenChange={(a) => { setAberto(a); setCiente(false); }}>
+      <Button variant="destructive" onClick={() => setAberto(true)}><Trash2 /> Excluir</Button>
       <DialogContent>
         <DialogTitle>Excluir a sua conta?</DialogTitle>
         <DialogDescription>Apaga a conta, os boards, os leads e o histórico. Não dá para desfazer. Se quiser guardar uma cópia, baixe o arquivo em Dados antes.</DialogDescription>
-        <Formulario botao="Excluir minha conta" enviar={async (d) => {
+        <Formulario perigo bloqueado={!ciente} botao="Excluir minha conta" enviar={async (d) => {
           const password = String(d.get("confirmar-senha"));
           if (!password) return "Digite a sua senha para confirmar.";
           const { error } = await conta.deleteUser({ password });
@@ -125,6 +126,7 @@ function ExcluirConta() {
           router.refresh();
         }}>
           <CampoDeSenha rotulo="Sua senha" id="confirmar-senha" autoComplete="current-password" />
+          <label className="flex items-start gap-2.5 text-sm"><input type="checkbox" checked={ciente} onChange={(e) => setCiente(e.target.checked)} className="mt-0.5 size-4 shrink-0 accent-destructive" />Confirmo que quero apagar tudo e sei que não tem volta.</label>
         </Formulario>
       </DialogContent>
     </Dialog>
