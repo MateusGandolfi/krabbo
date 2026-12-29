@@ -95,11 +95,11 @@ export function criarServidor(usuario: { id: string; name: string }) {
   servidor.registerTool("listar_leads", {
     title: "Listar leads", annotations: { readOnlyHint: true },
     description: "Lista leads, com filtros opcionais. Use ver_lead para os detalhes de um.",
-    inputSchema: { etapa: etapa.optional(), so_retorno: z.boolean().optional().describe("Só quem já passou do prazo de retorno"), board: z.string().max(80).optional(), busca: z.string().max(80).optional().describe("Nome, área ou o que faz") },
+    inputSchema: { etapa: etapa.optional(), prioridade: z.enum(["A", "B", "C"]).optional().describe("A = chamar primeiro, B = confirmar algo antes, C = reserva"), so_retorno: z.boolean().optional().describe("Só quem já passou do prazo de retorno"), board: z.string().max(80).optional(), busca: z.string().max(80).optional().describe("Nome, área ou o que faz") },
   }, (f) => responder(async () => {
     const board = f.board ? await acharBoard(f.board) : null;
     const hoje = hojeEmSaoPaulo();
-    const lista = (await buscarLeads(usuario.id)).filter((l) => (!f.etapa || l.etapa === f.etapa) && (!board || l.quadroId === board.id)
+    const lista = (await buscarLeads(usuario.id)).filter((l) => (!f.etapa || l.etapa === f.etapa) && (!f.prioridade || l.prioridade === f.prioridade) && (!board || l.quadroId === board.id)
       && (!f.so_retorno || calorDe(l, hoje)?.retornar) && (!f.busca || semAcento(`${l.nome} ${l.area} ${l.foco}`).includes(semAcento(f.busca))));
     return {
       total: lista.length,

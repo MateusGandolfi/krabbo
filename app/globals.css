@@ -48,22 +48,22 @@
 }
 
 :root {
-  --background: #efebeb;
+  --background: #ece3e3;
   --foreground: #1a1213;
-  --card: rgb(255 255 255 / 66%);
+  --card: rgb(255 255 255 / 50%);
   --card-foreground: #1a1213;
   --popover: rgb(255 255 255 / 82%);
   --popover-foreground: #1a1213;
   --primary: #1a1213;
   --primary-foreground: #ffffff;
-  --secondary: rgb(255 255 255 / 70%);
+  --secondary: rgb(255 255 255 / 58%);
   --secondary-foreground: #1a1213;
   --muted: rgb(30 10 12 / 7%);
-  --muted-foreground: #655a5c;
+  --muted-foreground: #4f4446;
   --accent: rgb(30 10 12 / 8%);
   --accent-foreground: #1a1213;
   --destructive: #a50f17;
-  --border: rgb(30 10 12 / 13%);
+  --border: rgb(60 12 16 / 15%);
   --input: rgb(30 10 12 / 20%);
   --ring: #1a1213;
   --sidebar: #b3121a;
@@ -74,16 +74,16 @@
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 20%);
   --sidebar-ring: #ffffff;
-  --vidro: linear-gradient(160deg, rgb(255 255 255 / 72%), rgb(255 255 255 / 46%) 45%, rgb(255 255 255 / 60%));
+  --vidro: linear-gradient(160deg, rgb(255 255 255 / 64%), rgb(255 255 255 / 26%) 45%, rgb(255 255 255 / 42%));
   --quina: #ffffff;
-  --quina-fraca: rgb(255 255 255 / 35%);
-  --brilho: rgb(255 255 255 / 90%);
-  --sombra: rgb(50 15 18 / 26%);
-  --campo: rgb(255 255 255 / 55%);
+  --quina-fraca: rgb(90 20 24 / 16%);
+  --brilho: #ffffff;
+  --sombra: rgb(70 12 16 / 40%);
+  --campo: rgb(255 255 255 / 45%);
   --barra-estimado: #93898b;
   --barra-cobrado: #c9151d;
-  --brasa-1: rgb(226 60 60 / 26%);
-  --brasa-2: rgb(226 60 60 / 18%);
+  --brasa-1: rgb(214 38 42 / 44%);
+  --brasa-2: rgb(214 38 42 / 34%);
   --radius: .8rem;
 }
 

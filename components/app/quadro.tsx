@@ -14,6 +14,7 @@ import { calorDe, ETAPAS, foiFechado, FORA, mover, nomeDaEtapa, type Etapa, type
 import { cn } from "@/lib/utils";
 import { DialogoDeLead } from "./dialogo-de-lead";
 import { DialogoDeValor } from "./dialogo-de-valor";
+import { FiltroDePrioridade } from "./filtro-de-prioridade";
 import { Topo } from "./topo";
 import { refratar } from "./vidro";
 
@@ -22,6 +23,7 @@ const PESO = { A: 0, B: 1, C: 2 };
 export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { id: string; nome: string }; leads: Lead[]; hoje: string; enviosHoje: number; limite: number }) {
   const [lista, trocar] = useOptimistic(leads, (atuais, novo: Lead) => atuais.map((l) => (l.id === novo.id ? novo : l)));
   const [busca, setBusca] = useState("");
+  const [prioridade, setPrioridade] = useState("");
   const [soRetorno, setSoRetorno] = useState(false);
   const [arrastando, setArrastando] = useState<string>();
   const [criando, setCriando] = useState(false);
@@ -55,7 +57,8 @@ export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { 
   };
 
   const procura = busca.trim().toLowerCase();
-  const visiveis = lista.filter((l) => (!soRetorno || calorDe(l, hoje)?.retornar) && (!procura || `${l.nome} ${l.foco} ${l.area}`.toLowerCase().includes(procura)));
+  const visiveis = lista.filter((l) => (!prioridade || l.prioridade === prioridade) && (!soRetorno || calorDe(l, hoje)?.retornar) && (!procura || `${l.nome} ${l.foco} ${l.area}`.toLowerCase().includes(procura)));
+  const filtrando = procura || soRetorno || prioridade;
   const retornar = lista.filter((l) => calorDe(l, hoje)?.retornar).length;
   const fora = lista.filter((l) => FORA.some((f) => f.id === l.etapa));
   const nomeDe = (id: string | number) => lista.find((l) => l.id === id)?.nome ?? "Lead";
@@ -64,11 +67,12 @@ export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { 
   return (
     <>
       <Topo trilha={[{ nome: "Boards", href: "/boards" }]} atual={quadro.nome}>
-        <p className="mr-2 text-sm text-muted-foreground max-lg:hidden">Contatos hoje: <b className="font-semibold text-foreground">{enviosHoje} de {limite}</b></p>
-        <div className="relative max-sm:order-1 max-sm:w-full">
+        <p className="mr-2 text-sm text-muted-foreground max-[84rem]:hidden">Contatos hoje: <b className="font-semibold text-foreground">{enviosHoje} de {limite}</b></p>
+        <div className="relative max-sm:order-1 max-sm:w-[58%]">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input type="search" aria-label="Buscar lead" placeholder="Buscar" className="pl-8 sm:w-44" value={busca} onChange={(e) => setBusca(e.target.value)} />
+          <Input type="search" aria-label="Buscar lead" placeholder="Buscar" className="pl-8 sm:w-32 2xl:w-44" value={busca} onChange={(e) => setBusca(e.target.value)} />
         </div>
+        <FiltroDePrioridade valor={prioridade} mudar={setPrioridade} className="max-sm:flex-1" />
         <Button variant={soRetorno ? "default" : "outline"} aria-pressed={soRetorno} onClick={() => setSoRetorno(!soRetorno)} className="max-sm:order-1 max-sm:flex-1">Retornar ({retornar})</Button>
         <Button variant="outline" onClick={() => setVendoFora(true)} className="max-sm:order-1 max-sm:flex-1">Fora do board ({fora.length})</Button>
         <Button onClick={() => setCriando(true)}><Plus /> Novo lead</Button>
@@ -91,8 +95,8 @@ export function Quadro({ quadro, leads, hoje, enviosHoje, limite }: { quadro: { 
             return (
               <Coluna key={e.id} id={e.id} nome={e.nome} quantos={daEtapa.length} soma={soma}>
                 {daEtapa.map((l) => <Cartao key={l.id} lead={l} hoje={hoje} href={`/boards/${quadro.id}/${l.id}`} />)}
-                {e.id === "enviar" && !procura && !soRetorno && <li><button onClick={() => setCriando(true)} className="flex h-10 w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed text-sm text-muted-foreground hover:bg-accent hover:text-foreground"><Plus className="size-4" /> Novo lead</button></li>}
-                {e.id !== "enviar" && daEtapa.length === 0 && <li className="px-2 py-1 text-sm text-muted-foreground">{procura || soRetorno ? "Nada com esse filtro" : "Solte um cartão aqui"}</li>}
+                {e.id === "enviar" && !filtrando && <li><button onClick={() => setCriando(true)} className="flex h-10 w-full items-center justify-center gap-1.5 rounded-2xl border border-dashed text-sm text-muted-foreground hover:bg-accent hover:text-foreground"><Plus className="size-4" /> Novo lead</button></li>}
+                {(e.id !== "enviar" || filtrando) && daEtapa.length === 0 && <li className="px-2 py-1 text-sm text-muted-foreground">{filtrando ? "Nada com esse filtro" : "Solte um cartão aqui"}</li>}
               </Coluna>
             );
           })}
